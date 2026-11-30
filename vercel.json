@@ -11,6 +11,16 @@
       "source": "/terms.html",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/s1",
+      "destination": "/?utm_source=qr01-trailer-snow",
+      "permanent": false
+    },
+    {
+      "source": "/s2",
+      "destination": "/?utm_source=qr02-trailer-lawn",
+      "permanent": false
     }
   ],
   "headers": [
