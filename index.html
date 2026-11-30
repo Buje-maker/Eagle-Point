@@ -241,7 +241,7 @@
 <script>
 (function(){
   // Paste the Scan Log web app URL here (see "Eagle Point Scan Log.gs"). Empty = QR scans are not logged.
-  var SCAN_LOG_URL='';
+  var SCAN_LOG_URL='https://script.google.com/macros/s/AKfycbxjrfdKGZBQSZWsK7N2NzjQmlyILNBnJCmaoQ3qfk0SHBRIjXweNNmsHRDnAwd82roS/exec';
   try{
     var tag=new URLSearchParams(location.search).get('utm_source')||'';
     if(!SCAN_LOG_URL||!/^qr\d/i.test(tag)||localStorage.getItem('va-disable')==='true')return;
