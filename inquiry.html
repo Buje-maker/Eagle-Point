@@ -56,18 +56,19 @@
           <div class="qhead"><div><h2>Service inquiry</h2><p>Check all that apply.</p></div></div>
           <input type="hidden" name="service" value="Service inquiry">
           <fieldset class="picks"><legend>Spring and summer</legend>
-            <label><input type="checkbox" name="pick" value="Lawn mowing weekly"><span><b>Lawn mowing, weekly</b><small>Up to 26 weeks of service. Mowing, trimming and cleanup every week.</small></span></label>
-            <label><input type="checkbox" name="pick" value="Lawn mowing biweekly"><span><b>Lawn mowing, biweekly</b><small>Mowing, trimming and cleanup every two weeks.</small></span></label>
+            <label><input type="checkbox" name="pick" value="Lawn mowing"><span><b>Lawn mowing</b><small>Up to 26 weeks of service. Mowing, trimming and cleanup.</small></span></label><div class="choose" data-for="Lawn mowing"><span>Choose one:</span><label><input type="radio" name="mowfreq" value="Weekly" data-extra="Mowing"> Weekly</label><label><input type="radio" name="mowfreq" value="Biweekly" data-extra="Mowing"> Biweekly</label></div>
             <label><input type="checkbox" name="pick" value="Lawn edging"><span><b>Lawn edging, as needed</b><small>Clean edges along drives, walks and beds. Starts at $50 plus tax.</small></span></label>
             <label><input type="checkbox" name="pick" value="Pruning"><span><b>Pruning</b><small>Shrubs and hedges trimmed to a healthy shape.</small></span></label>
             <label><input type="checkbox" name="pick" value="Gutter cleaning"><span><b>Gutter cleaning</b><small>Spring, fall or both. Tell us which in your comments. Call for an estimate.</small></span></label>
-            <label><input type="checkbox" name="pick" value="Blade sharpening"><span><b>Blade sharpening</b><small>Ask us about sharpening.</small></span></label>
             <label><input type="checkbox" name="pick" value="Spring cleanup"><span><b>Spring cleanup</b><small>First mowing, mulching of leaves and debris cleanup. Starts at $100 plus tax.</small></span></label>
             <label><input type="checkbox" name="pick" value="Fall cleanup"><span><b>Fall cleanup</b><small>Final cut, blowing and mulching of leaves. Starts at $100 plus tax.</small></span></label>
           </fieldset>
           <fieldset class="picks"><legend>Winter</legend>
-            <label><input type="checkbox" name="pick" value="Snow removal Season Contract"><span><b>Snow removal, Season Contract</b><small>Automatic dispatch, Nov 1 to Apr 30.</small></span></label>
-            <label><input type="checkbox" name="pick" value="Snow removal per push"><span><b>Snow removal, per push</b><small>No season commitment. Request service when you need it.</small></span></label>
+            <label><input type="checkbox" name="pick" value="Snow removal"><span><b>Snow removal</b><small>Season Contract: automatic dispatch, Nov 1 to Apr 30. Per push: no season commitment, request it when you need it.</small></span></label><div class="choose" data-for="Snow removal"><span>Choose one:</span><label><input type="radio" name="snowplan" value="Season Contract" data-extra="Snow plan"> Season Contract</label><label><input type="radio" name="snowplan" value="Per push" data-extra="Snow plan"> Per push</label></div>
+          </fieldset>
+          <fieldset class="picks"><legend>Small engines</legend>
+            <label><input type="checkbox" name="pick" value="Small engine tune up"><span><b>Small engine tune ups</b><small>Snow blowers, lawn mowers and oil changes. Call for an estimate.</small></span></label>
+            <label><input type="checkbox" name="pick" value="Blade sharpening"><span><b>Blade sharpening</b><small>Ask us about sharpening.</small></span></label>
           </fieldset>
           <div class="row"><label>Full name<input name="name" autocomplete="name" required placeholder="Your name"></label>
       <label>Phone<input name="phone" type="tel" autocomplete="tel" required placeholder="(608) 555 0142"></label></div>

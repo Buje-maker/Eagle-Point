@@ -45,6 +45,12 @@
       var group=f.querySelector('.picks');
       if(group){
         if(!picks.length){msg.textContent='Please check at least one service.';msg.hidden=false;msg.classList.add('warn');group.scrollIntoView({behavior:'smooth',block:'center'});return}
+        // A checked service with a "choose one" row needs one option picked.
+        var missing=[].slice.call(f.querySelectorAll('.choose')).filter(function(c){
+          var box=f.querySelector('input[name=pick][value="'+c.getAttribute('data-for')+'"]');
+          return box&&box.checked&&!c.querySelector('input:checked');
+        })[0];
+        if(missing){msg.textContent='Please choose one option for '+missing.getAttribute('data-for')+'.';msg.hidden=false;msg.classList.add('warn');missing.scrollIntoView({behavior:'smooth',block:'center'});return}
         msg.classList.remove('warn');
       }
       var v=new FormData(f),tag=currentTag();
@@ -76,6 +82,12 @@
       }).catch(function(){mailFallback(v)}).then(function(){btn.disabled=false;btn.textContent=label});
     });
   }
+  // Picking an option in a "choose one" row checks its service; unchecking the service clears the option.
+  document.querySelectorAll('.choose').forEach(function(c){
+    var f=c.closest('form'),box=f&&f.querySelector('input[name=pick][value="'+c.getAttribute('data-for')+'"]');if(!box)return;
+    c.addEventListener('change',function(){box.checked=true});
+    box.addEventListener('change',function(){if(!box.checked)c.querySelectorAll('input').forEach(function(r){r.checked=false})});
+  });
   function mailFallback(v){
     var body=['Service: '+v.get('service'),'Name: '+v.get('name'),'Phone: '+v.get('phone'),'Email: '+v.get('email'),'Address: '+v.get('address'),'Found us via: '+v.get('source'),'Note: '+(v.get('note')||''),'Marketing OK: '+(v.get('consent')?'Yes':'No')].join('\n');
     window.location.href='mailto:Eaglepointoutdoor@gmail.com?subject='+encodeURIComponent('Free quote request: '+v.get('service'))+'&body='+encodeURIComponent(body);

@@ -442,3 +442,7 @@ footer a{color:var(--ivory)}
 /* Home page: services by season */
 .title+.season{margin:-6px 0 18px}
 .subtitle{font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--navy,#142A3B);font-size:26px;margin:36px 0 18px}
+/* Service inquiry: choose one rows under a service */
+.picks .choose{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:-4px 0 4px 46px;font-size:15px;color:var(--muted)}
+.picks .choose label{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--rule);border-radius:999px;padding:6px 14px;font-size:15px}
+.picks .choose input{margin:0;width:18px;height:18px}
