@@ -439,3 +439,6 @@ footer a{color:var(--ivory)}
 .tile .cover{width:calc(100% + 52px);max-width:none;margin:-26px -26px 16px;aspect-ratio:16/9;object-fit:cover;border-radius:14px 14px 0 0}
 .svc a.tile{overflow:hidden}
 @media (max-width:520px){.tile .cover{width:calc(100% + 32px);margin:-14px -16px 12px}}
+/* Home page: services by season */
+.title+.season{margin:-6px 0 18px}
+.subtitle{font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--navy,#142A3B);font-size:26px;margin:36px 0 18px}
