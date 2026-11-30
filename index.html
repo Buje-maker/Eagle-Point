@@ -245,9 +245,13 @@
   try{
     var tag=new URLSearchParams(location.search).get('utm_source')||'';
     if(!SCAN_LOG_URL||!/^qr\d/i.test(tag)||localStorage.getItem('va-disable')==='true')return;
-    var k='ep_scan_'+tag;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
-    var p=new URLSearchParams({type:'scan',tag:tag,page:location.pathname,ref:document.referrer||'',ua:navigator.userAgent.slice(0,120)});
-    fetch(SCAN_LOG_URL,{method:'POST',mode:'no-cors',body:p,keepalive:true});
+    var k='ep_scan_'+tag;if(sessionStorage.getItem(k))return;
+    // Wait 3 seconds with the tab visible, so previews and quick bots are not counted.
+    setTimeout(function(){
+      if(document.visibilityState!=='visible'||sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+      var p=new URLSearchParams({type:'scan',tag:tag,page:location.pathname,ref:document.referrer||'',ua:navigator.userAgent.slice(0,120)});
+      fetch(SCAN_LOG_URL,{method:'POST',mode:'no-cors',body:p,keepalive:true});
+    },3000);
   }catch(x){}
 })();
 </script>
