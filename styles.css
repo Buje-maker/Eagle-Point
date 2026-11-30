@@ -432,3 +432,10 @@ footer a{color:var(--ivory)}
   .hero.lawn,.hero.short{min-height:0;padding-block:56px 60px}
 }
 @media (max-width:520px){.formcard .qform{padding:22px 18px 18px}}
+
+/* service cover photos (2026-11-30) */
+.hero.lawn.photo{background:linear-gradient(90deg,rgba(20,42,59,.93) 0%,rgba(20,42,59,.78) 45%,rgba(20,42,59,.3) 100%),var(--cover) center/cover no-repeat}
+@media (max-width:860px){.hero.lawn.photo{background:linear-gradient(180deg,rgba(20,42,59,.9) 0%,rgba(20,42,59,.72) 60%,rgba(20,42,59,.5) 100%),var(--cover) 60% center/cover no-repeat}}
+.tile .cover{width:calc(100% + 52px);max-width:none;margin:-26px -26px 16px;aspect-ratio:16/9;object-fit:cover;border-radius:14px 14px 0 0}
+.svc a.tile{overflow:hidden}
+@media (max-width:520px){.tile .cover{width:calc(100% + 32px);margin:-14px -16px 12px}}
