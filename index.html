@@ -57,7 +57,7 @@
         <h1>Snow Removal</h1>
         <p class="tagline">Take the hassle out of winter.</p>
         <div class="actions">
-          <button class="btn" type="button" data-open-quote>Get my free quote</button>
+          <button class="btn" type="button" data-open-quote>Get Quote</button>
         </div>
         <ul class="checks">
           <li>Locally owned</li>
@@ -108,7 +108,7 @@
             <li>Discounted rates and priority service</li>
             <li>Optional text or phone alerts</li>
           </ul>
-          <button class="btn" type="button" data-open-quote>Get my quote</button>
+          <button class="btn" type="button" data-open-quote>Get Quote</button>
         </article>
       </div>
     </div>
@@ -210,7 +210,7 @@
     <label>Property notes<textarea name="note" rows="2" placeholder="Steep driveway, corner lot, pavers, anything we should know"></textarea></label>
     <label class="consent"><input type="checkbox" name="consent"><span>I agree to receive updates and offers from Eagle Point. I can unsubscribe at any time.</span></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn go" type="submit">Get my free quote</button>
+    <button class="btn go" type="submit">Get Quote</button>
     <p id="quote-msg" class="qmsg" role="status" hidden></p>
     <p class="priv">Private. We reply within one business day.</p>
   </form>
@@ -227,7 +227,7 @@
     ttl.textContent=visit?'Request per push service.':'Never shovel your driveway again.';
     sub.textContent=visit?'Request at least 8 hours before the snow starts. We cannot guarantee we will be able to plow every request. You will get an email within 1 to 2 hours confirming you are on the list.':'Tell us about your place and we will be in touch.';
     vis.hidden=!visit;f.querySelector('[name=size]').required=visit;var wd=f.querySelector('[name=whendate]');wd.required=visit;f.querySelector('[name=ack]').required=visit;wd.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-    btn.textContent=visit?'Request my visit':'Get my free quote';
+    btn.textContent=visit?'Request my visit':'Get Quote';
   }
   document.querySelectorAll('[data-open-quote]').forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-open-quote')==='visit'?'visit':'estimate');msg.hidden=true;d.showModal()})});
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
@@ -247,7 +247,7 @@
     var p=new URLSearchParams();v.forEach(function(val,k){p.append(k,val)});
     fetch(LEAD_FORM_URL,{method:'POST',mode:'no-cors',body:p}).then(function(){
       f.reset();setMode(mode);msg.textContent=mode==='visit'?'Thank you. Watch your email. Within 1 to 2 hours you will get a confirmation that you are on the list. We cannot guarantee we will be able to plow every request.':'Thank you. We got your request and will reply within one business day.';msg.hidden=false;
-    }).catch(function(){mailFallback(v);d.close()}).then(function(){btn.disabled=false;btn.textContent=mode==='visit'?'Request my visit':'Get my free quote'});
+    }).catch(function(){mailFallback(v);d.close()}).then(function(){btn.disabled=false;btn.textContent=mode==='visit'?'Request my visit':'Get Quote'});
   });
 })();
 </script>
