@@ -238,6 +238,19 @@
 })();
 </script>
 <script>try{var n=new URLSearchParams(location.search).get('notrack');if(n==='1')localStorage.setItem('va-disable','true');if(n==='0')localStorage.removeItem('va-disable')}catch(x){}</script>
+<script>
+(function(){
+  // Paste the Scan Log web app URL here (see "Eagle Point Scan Log.gs"). Empty = QR scans are not logged.
+  var SCAN_LOG_URL='';
+  try{
+    var tag=new URLSearchParams(location.search).get('utm_source')||'';
+    if(!SCAN_LOG_URL||!/^qr\d/i.test(tag)||localStorage.getItem('va-disable')==='true')return;
+    var k='ep_scan_'+tag;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+    var p=new URLSearchParams({type:'scan',tag:tag,page:location.pathname,ref:document.referrer||'',ua:navigator.userAgent.slice(0,120)});
+    fetch(SCAN_LOG_URL,{method:'POST',mode:'no-cors',body:p,keepalive:true});
+  }catch(x){}
+})();
+</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
