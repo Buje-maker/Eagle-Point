@@ -11,6 +11,11 @@
       "source": "/s2",
       "destination": "/lawn?utm_source=qr02-trailer-lawn",
       "permanent": false
+    },
+    {
+      "source": "/s3",
+      "destination": "/inquiry?utm_source=qr03-inquiry-letter",
+      "permanent": false
     }
   ],
   "headers": [

@@ -393,3 +393,42 @@ footer a{color:var(--ivory)}
   .brand b{font-size:18px}
   .plan .btn{align-self:stretch}
 }
+
+/* service, landing and inquiry pages (2026-11-30) */
+.hero.lawn{background:linear-gradient(120deg,rgba(20,42,59,.97) 0%,rgba(20,42,59,.9) 55%,rgba(35,72,52,.88) 100%);padding-block:88px 96px}
+.hero.lawn h1{font-size:clamp(44px,8vw,84px)}
+.hero.short{padding-block:72px 80px;min-height:0}
+.hero .gold{color:#E3C777}
+.crumbs{font-size:15px;color:var(--muted);padding-top:22px}
+.crumbs a{color:var(--navy)}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc a.tile{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
+.svc a.tile:hover{border-color:var(--gold)}
+.svc .tile .more{margin-top:auto;padding-top:10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:15px;color:var(--gold-dark)}
+.season{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--gold-dark)}
+.formwrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.formcard{background:#fff;border:1px solid var(--rule);border-radius:18px;box-shadow:0 12px 34px rgba(15,31,43,.08)}
+.formcard .qform{padding:28px 26px 22px}
+.formcard .qhead{padding-right:0}
+.picks{border:0;display:grid;gap:10px}
+.picks legend{font-family:var(--display);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.picks label{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:2px solid var(--rule);border-radius:12px;padding:12px 14px;text-transform:none;letter-spacing:0;font-family:var(--body);font-size:16px;color:var(--ink);cursor:pointer}
+.picks label:has(input:checked){border-color:var(--gold);background:#FBF3DC}
+.picks input{width:20px;height:20px;margin-top:3px}
+.picks b{display:block;font-family:var(--display);font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--navy);font-size:17px}
+.picks small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.qmsg.warn{background:#FBEDE8;border-color:#E9BCAD;color:#7A2E17}
+.fine{font-size:14px;color:var(--muted);line-height:1.5}
+.reasons{list-style:none;display:grid;gap:16px;margin-top:6px}
+.reasons li{border-left:4px solid var(--gold);padding-left:16px}
+.reasons b{display:block;font-family:var(--display);font-weight:600;font-size:21px;text-transform:uppercase;color:var(--navy);letter-spacing:.02em}
+.reasons span{color:var(--muted);font-size:16px}
+.callline{margin-top:22px;font-size:18px}
+.callline a{font-weight:600}
+@media (max-width:860px){
+  .svc{grid-template-columns:1fr}
+  .formwrap{grid-template-columns:1fr;gap:24px}
+  .formwrap .formcard{order:-1}
+  .hero.lawn,.hero.short{min-height:0;padding-block:56px 60px}
+}
+@media (max-width:520px){.formcard .qform{padding:22px 18px 18px}}
