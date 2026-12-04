@@ -3,23 +3,18 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/terms",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/terms.html",
-      "destination": "/",
-      "permanent": false
-    },
-    {
       "source": "/s1",
-      "destination": "/?utm_source=qr01-trailer-snow",
+      "destination": "/snow?utm_source=qr01-trailer-snow",
       "permanent": false
     },
     {
       "source": "/s2",
-      "destination": "/?utm_source=qr02-trailer-lawn",
+      "destination": "/lawn?utm_source=qr02-trailer-lawn",
+      "permanent": false
+    },
+    {
+      "source": "/s3",
+      "destination": "/inquiry?utm_source=qr03-inquiry-letter",
       "permanent": false
     },
     {
@@ -36,6 +31,15 @@
   "headers": [
     {
       "source": "/season-contract-terms",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/assets/eagle-point-season-contract-terms.pdf",
       "headers": [
         {
           "key": "X-Robots-Tag",

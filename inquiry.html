@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Inquiry | Eagle Point Outdoor Services</title>
+<meta name="description" content="Tell Eagle Point which services you want this season. Snow removal, lawn mowing and pruning in La Crosse, WI.">
+<meta property="og:title" content="Service Inquiry | Eagle Point Outdoor Services">
+<meta property="og:description" content="Tell Eagle Point which services you want this season. Snow removal, lawn mowing and pruning in La Crosse, WI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eaglepoint.buje.io/inquiry">
+<link rel="canonical" href="https://eaglepoint.buje.io/inquiry">
+<meta name="theme-color" content="#142A3B">
+<link rel="icon" href="assets/logo-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Eagle Point Outdoor Services, home">
+      <img src="assets/eagle-logo.png" alt="" width="46" height="46">
+      <span><b>EAGLE POINT</b><small>OUTDOOR SERVICES</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/services">Services</a>
+      <a href="/snow-removal">Snow</a>
+      <a href="/lawn-mowing">Mowing</a>
+      <a href="/pruning">Pruning</a>
+      <a href="/inquiry">Service inquiry</a>
+    </nav>
+    <a class="btn small" href="tel:+15074948960">Call / Text Us</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero lawn short">
+    <div class="wrap">
+      <p class="eyebrow gold">2027 Service Inquiry</p>
+      <h1>Plan your season</h1>
+      <p class="tagline">Check the services you want. We will build your schedule and send your free quote.</p>
+    </div>
+  </section>
+
+  <section class="section" id="quote">
+    <div class="wrap formwrap">
+      <div>
+        <p class="fine">This inquiry is not a contract, bill or invoice. It helps us plan routes and schedules. Our <a href="/terms">Service Terms</a> apply once you accept a quote.</p>
+      </div>
+      <div class="formcard">
+        <form id="quote-form" class="qform" data-lead data-thanks="Thank you. We got your inquiry and will reply within one business day with your quote.">
+          <div class="qhead"><div><h2>Service inquiry</h2><p>Check all that apply.</p></div></div>
+          <input type="hidden" name="service" value="Service inquiry">
+          <fieldset class="picks"><legend>Spring and summer</legend>
+            <label><input type="checkbox" name="pick" value="Lawn mowing"><span><b>Lawn mowing (Weekly or Biweekly)</b><small>Up to 26 weeks of service. Mowing, trimming and cleanup.</small></span></label><div class="choose" data-for="Lawn mowing"><span>Choose one:</span><label><input type="radio" name="mowfreq" value="Weekly" data-extra="Mowing"> Weekly</label><label><input type="radio" name="mowfreq" value="Biweekly" data-extra="Mowing"> Biweekly</label></div>
+            <label><input type="checkbox" name="pick" value="Lawn edging"><span><b>Lawn edging, as needed</b><small>Clean edges along drives, walks and beds. Starts at $50 plus tax.</small></span></label>
+            <label><input type="checkbox" name="pick" value="Pruning"><span><b>Pruning</b><small>Shrubs and hedges trimmed to a healthy shape.</small></span></label>
+            <label><input type="checkbox" name="pick" value="Gutter cleaning"><span><b>Gutter cleaning</b><small>Spring, fall or both. Tell us which in your comments. Call for an estimate.</small></span></label>
+            <label><input type="checkbox" name="pick" value="Spring cleanup"><span><b>Spring cleanup</b><small>First mowing, mulching of leaves and debris cleanup. Starts at $100 plus tax.</small></span></label>
+            <label><input type="checkbox" name="pick" value="Fall cleanup"><span><b>Fall cleanup</b><small>Final cut, blowing and mulching of leaves. Starts at $100 plus tax.</small></span></label>
+          </fieldset>
+          <fieldset class="picks"><legend>Winter</legend>
+            <label><input type="checkbox" name="pick" value="Snow removal"><span><b>Snow removal (Season Contract or Per push)</b><small>Season Contract: automatic dispatch, Nov 1 to Apr 30. Per push: no season commitment, request it when you need it.</small></span></label><div class="choose" data-for="Snow removal"><span>Choose one:</span><label><input type="radio" name="snowplan" value="Season Contract" data-extra="Snow plan"> Season Contract</label><label><input type="radio" name="snowplan" value="Per push" data-extra="Snow plan"> Per push</label></div>
+          </fieldset>
+          <fieldset class="picks"><legend>Small engines</legend>
+            <label><input type="checkbox" name="pick" value="Small engine tune up"><span><b>Small engine tune ups</b><small>Snow blowers and lawn mowers: oil change, oil filter (if applicable), air filter, spark plugs, grease application and blade sharpening. Call for an estimate.</small></span></label>
+          </fieldset>
+          <div class="row"><label>Full name<input name="name" autocomplete="name" required placeholder="Your name"></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" required placeholder="(608) 555 0142"></label></div>
+      <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@email.com"></label>
+      <label>Service address<input name="address" autocomplete="street-address" required placeholder="Street address, La Crosse"></label>
+          <label>Where did you find us?<select name="source" required><option value="" disabled selected>Choose one</option><option>Nextdoor</option><option>Flyer</option><option>Door hanger</option><option>Truck or trailer sign</option><option>Letter in the mail</option><option>Social media</option><option>Friend</option><option>Already a customer</option></select></label>
+      <label>Property notes<textarea name="note" rows="2" placeholder="Comments, questions, or anything about your property"></textarea></label>
+      <label class="consent"><input type="checkbox" name="consent"><span>I agree to receive updates and offers from Eagle Point. I can unsubscribe at any time.</span></label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn go" type="submit">Send my inquiry</button>
+      <p class="qmsg" role="status" hidden></p>
+      <p class="priv">Private. We reply within one business day.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="contactband" id="contact">
+    <div class="wrap cb">
+      <div>
+        <h2>Call or text for a free quote</h2>
+        <p>Serving La Crosse, Wisconsin</p>
+      </div>
+      <div class="cbr">
+        <a class="btn phone" href="tel:+15074948960">(507) 494 8960</a>
+        <a href="mailto:Eaglepointoutdoor@gmail.com">Eaglepointoutdoor@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; 2026 Eagle Point Outdoor Services. La Crosse, WI.</span>
+    <span><a href="/services">All services</a></span>
+    <span><a href="/terms">Service terms</a></span>
+    <span>Happy with our work? <a href="https://g.page/r/CXnaz5kKDiCYECE/review" target="_blank" rel="noopener">Leave a Google review</a></span>
+    <span>Website made by <a href="https://buje.io">buje.io</a></span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
