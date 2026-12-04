@@ -257,6 +257,10 @@
   }catch(x){}
 })();
 </script>
+<script>
+// After the tag is saved for this visit, drop it from the address bar so visitors see a clean link.
+try{var u=new URL(location.href);if(u.searchParams.has('utm_source')&&sessionStorage.getItem('ep_tag')){u.searchParams.delete('utm_source');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}}catch(x){}
+</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
