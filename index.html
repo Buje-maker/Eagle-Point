@@ -8,6 +8,14 @@
 <meta property="og:title" content="Eagle Point Outdoor Services | Snow Removal in La Crosse, WI">
 <meta property="og:description" content="Take the hassle out of winter. Driveways, walkways, sidewalks and vehicle clearing in La Crosse, WI.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://eaglepoint.buje.io/">
+<meta property="og:site_name" content="Eagle Point Outdoor Services">
+<meta property="og:image" content="https://eaglepoint.buje.io/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eagle Point Outdoor Services, snow removal in La Crosse, WI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://eaglepoint.buje.io/">
 <meta name="theme-color" content="#142A3B">
 <link rel="icon" href="assets/logo-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,13 +25,159 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Eagle Point Outdoor Services",
-  "description": "Snow removal for driveways, walkways, sidewalks and vehicles in La Crosse, Wisconsin.",
-  "telephone": "+1-507-494-8960",
-  "email": "Eaglepointoutdoor@gmail.com",
-  "areaServed": { "@type": "City", "name": "La Crosse, WI" },
-  "image": "assets/nicolas.png"
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://eaglepoint.buje.io/#business",
+      "name": "Eagle Point Outdoor Services",
+      "alternateName": "Eagle Point Outdoor LLC",
+      "description": "Locally owned snow removal for driveways, walkways, sidewalks and vehicles in La Crosse, Wisconsin and nearby towns. Per push service or a Season Contract, with spring and summer lawn care.",
+      "url": "https://eaglepoint.buje.io/",
+      "telephone": "+1-507-494-8960",
+      "email": "Eaglepointoutdoor@gmail.com",
+      "logo": "https://eaglepoint.buje.io/assets/eagle-logo.png",
+      "image": [
+        "https://eaglepoint.buje.io/assets/share-card.jpg",
+        "https://eaglepoint.buje.io/assets/driveway-1.jpg"
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Nicolas Buján"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "La Crosse",
+        "addressRegion": "WI",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "La Crosse, WI"
+        },
+        {
+          "@type": "City",
+          "name": "Onalaska, WI"
+        },
+        {
+          "@type": "Place",
+          "name": "French Island, WI"
+        },
+        {
+          "@type": "Place",
+          "name": "Town of Shelby, WI"
+        },
+        {
+          "@type": "City",
+          "name": "Holmen, WI"
+        },
+        {
+          "@type": "City",
+          "name": "West Salem, WI"
+        }
+      ],
+      "knowsAbout": [
+        "Snow removal",
+        "Snow plowing",
+        "Sidewalk snow clearing",
+        "Salting",
+        "Lawn mowing"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Snow removal plans",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Per push snow removal",
+              "serviceType": "Snow removal"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Season Contract snow removal",
+              "serviceType": "Snow removal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://eaglepoint.buje.io/#website",
+      "url": "https://eaglepoint.buje.io/",
+      "name": "Eagle Point Outdoor Services",
+      "publisher": {
+        "@id": "https://eaglepoint.buje.io/#business"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://eaglepoint.buje.io/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What area do you serve?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La Crosse, Wisconsin, plus Onalaska, French Island, the Town of Shelby, Holmen and West Salem. Call or text and we will confirm your address."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does a Season Contract visit happen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Service starts automatically once snow reaches your selected height, when it is safe for the crew. The season runs Nov 1 to Mar 31."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you use a plow or a snowblower?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We use a plow or a snowblower depending on your property. We will tell you which when we give your quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is salt included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Salt is included unless you prefer otherwise. For per push service, salt is available on request."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about pavers, sprinklers or other hazards?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tell us about anything hidden or delicate and we will work around it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I request per push service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tap \"Request per push service\" on this page. Tell us your size and a day that works, and we will text you to confirm your price and time. Please ask at least 8 hours before the snow starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get a price?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every property is different, so we give a free quote. Call or text (507) 494-8960."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -142,7 +296,7 @@
     <div class="wrap">
       <h2 class="title">Questions</h2>
       <div class="faq">
-        <details open><summary>What area do you serve?</summary><p>La Crosse, Wisconsin. Call or text and we will confirm your address.</p></details>
+        <details open><summary>What area do you serve?</summary><p>La Crosse, Wisconsin, plus Onalaska, French Island, the Town of Shelby, Holmen and West Salem. Call or text and we will confirm your address.</p></details>
         <details open><summary>When does a Season Contract visit happen?</summary><p>Service starts automatically once snow reaches your selected height, when it is safe for the crew. The season runs Nov 1 to Mar 31.</p></details>
         <details open><summary>Do you use a plow or a snowblower?</summary><p>We use a plow or a snowblower depending on your property. We will tell you which when we give your quote.</p></details>
         <details open><summary>Is salt included?</summary><p>Salt is included unless you prefer otherwise. For per push service, salt is available on request.</p></details>
@@ -157,7 +311,7 @@
     <div class="wrap cb">
       <div>
         <h2>Call or text for a free quote</h2>
-        <p>Serving La Crosse, Wisconsin</p>
+        <p>Serving La Crosse, Onalaska, French Island, Shelby, Holmen and West Salem</p>
       </div>
       <div class="cbr">
         <a class="btn phone" href="tel:+15074948960">(507) 494-8960</a>
