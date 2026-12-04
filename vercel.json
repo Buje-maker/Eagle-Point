@@ -21,6 +21,11 @@
       "source": "/s2",
       "destination": "/?utm_source=qr02-trailer-lawn",
       "permanent": false
+    },
+    {
+      "source": "/s4",
+      "destination": "/?utm_source=ig01-instagram-bio",
+      "permanent": false
     }
   ],
   "headers": [
