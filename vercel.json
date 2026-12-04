@@ -26,6 +26,11 @@
       "source": "/s4",
       "destination": "/?utm_source=ig01-instagram-bio",
       "permanent": false
+    },
+    {
+      "source": "/quote",
+      "destination": "/?utm_source=ig01-instagram-bio",
+      "permanent": false
     }
   ],
   "headers": [
