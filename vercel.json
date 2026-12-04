@@ -13,6 +13,11 @@
       "permanent": false
     },
     {
+      "source": "/season-contract-terms",
+      "destination": "/season-service-terms",
+      "permanent": false
+    },
+    {
       "source": "/s1",
       "destination": "/?utm_source=qr01-trailer-snow",
       "permanent": false
@@ -35,7 +40,7 @@
   ],
   "headers": [
     {
-      "source": "/season-contract-terms",
+      "source": "/season-service-terms",
       "headers": [
         {
           "key": "X-Robots-Tag",
