@@ -192,7 +192,7 @@
       <label>Time of day<select name="whentime"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Anytime</option></select></label></div>
       <label class="consent"><input type="checkbox" name="ack"><span>I understand requests need at least 8 hours before snowfall, and service is not guaranteed.</span></label>
     </div>
-    <label>Where did you find us?<select name="source" required><option value="" disabled selected>Choose one</option><option>Nextdoor</option><option>Flyer</option><option>Door hanger</option><option>Social media</option><option>Friend</option></select></label>
+    <label>Where did you find us?<select name="source" required><option value="" disabled selected>Choose one</option><option>Nextdoor</option><option>Flyer</option><option>Door hanger</option><option>Instagram</option><option>Social media</option><option>Friend</option></select></label>
     <label>Property notes<textarea name="note" rows="2" placeholder="Steep driveway, corner lot, pavers, anything we should know"></textarea></label>
     <label class="consent"><input type="checkbox" name="consent"><span>I agree to receive updates and offers from Eagle Point. I can unsubscribe at any time.</span></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -215,6 +215,8 @@
     vis.hidden=!visit;f.querySelector('[name=size]').required=visit;var wd=f.querySelector('[name=whendate]');wd.required=visit;f.querySelector('[name=ack]').required=visit;wd.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
     btn.textContent=visit?'Request my visit':'Get my free quote';
   }
+  // Visit came from the Instagram bio link: preselect Instagram as the source.
+  try{var t0=new URLSearchParams(location.search).get('utm_source');if(t0)sessionStorage.setItem('ep_tag',t0);if(/^ig\d/i.test(sessionStorage.getItem('ep_tag')||''))f.querySelector('[name=source]').value='Instagram'}catch(x){}
   document.querySelectorAll('[data-open-quote]').forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-open-quote')==='visit'?'visit':'estimate');msg.hidden=true;d.showModal()})});
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
   function mailFallback(v){
@@ -240,11 +242,11 @@
 <script>try{var n=new URLSearchParams(location.search).get('notrack');if(n==='1')localStorage.setItem('va-disable','true');if(n==='0')localStorage.removeItem('va-disable')}catch(x){}</script>
 <script>
 (function(){
-  // Paste the Scan Log web app URL here (see "Eagle Point Scan Log.gs"). Empty = QR scans are not logged.
+  // Paste the Scan Log web app URL here (see "Eagle Point Scan Log.gs"). Empty = QR scans and tracked links (qr.., ig..) are not logged.
   var SCAN_LOG_URL='https://script.google.com/macros/s/AKfycbxjrfdKGZBQSZWsK7N2NzjQmlyILNBnJCmaoQ3qfk0SHBRIjXweNNmsHRDnAwd82roS/exec';
   try{
     var tag=new URLSearchParams(location.search).get('utm_source')||'';
-    if(!SCAN_LOG_URL||!/^qr\d/i.test(tag)||localStorage.getItem('va-disable')==='true')return;
+    if(!SCAN_LOG_URL||!/^(qr|ig)\d/i.test(tag)||localStorage.getItem('va-disable')==='true')return;
     var k='ep_scan_'+tag;if(sessionStorage.getItem(k))return;
     // Wait 3 seconds with the tab visible, so previews and quick bots are not counted.
     setTimeout(function(){
