@@ -20,9 +20,9 @@
 <link rel="canonical" href="https://eaglepoint.buje.io/">
 <meta name="theme-color" content="#142A3B">
 <link rel="icon" href="assets/logo-icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
+<link rel="preload" as="image" href="assets/la-crosse-downtown-mobile.webp" media="(max-width: 860px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/la-crosse-downtown-1600.webp" media="(min-width: 861px)" fetchpriority="high">
+<link rel="preload" href="assets/fonts/oswald-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -166,7 +166,7 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Eagle Point Outdoor Services, home">
-      <img src="assets/eagle-logo.png" alt="" width="46" height="46">
+      <img src="assets/eagle-logo-96.webp" alt="" width="46" height="46">
       <span><b>EAGLE POINT</b><small>OUTDOOR SERVICES</small></span>
     </a>
     <nav aria-label="Main">
@@ -210,9 +210,9 @@
         <div class="tile"><h3>Vehicles</h3><p>Snow cleared from vehicles. Ask when you book.</p></div>
       </div>
       <div class="photos">
-        <img src="assets/driveway-1.jpg" alt="A long concrete driveway plowed clear with snow banked neatly on both sides" width="900" height="1200" loading="lazy">
-        <img src="assets/driveway-2.jpg" alt="A wide concrete driveway cleared of snow in front of a garage" width="900" height="1131" loading="lazy">
-        <img src="assets/driveway-3.jpg" alt="An asphalt driveway cleared down to the pavement in front of a brick house" width="900" height="1200" loading="lazy">
+        <img src="assets/driveway-1-720.webp" srcset="assets/driveway-1-480.webp 480w, assets/driveway-1-720.webp 720w" sizes="(max-width: 860px) 92vw, 340px" decoding="async" alt="A long concrete driveway plowed clear with snow banked neatly on both sides" width="900" height="1200" loading="lazy">
+        <img src="assets/driveway-2-720.webp" srcset="assets/driveway-2-480.webp 480w, assets/driveway-2-720.webp 720w" sizes="(max-width: 860px) 92vw, 340px" decoding="async" alt="A wide concrete driveway cleared of snow in front of a garage" width="900" height="1131" loading="lazy">
+        <img src="assets/driveway-3-720.webp" srcset="assets/driveway-3-480.webp 480w, assets/driveway-3-720.webp 720w" sizes="(max-width: 860px) 92vw, 340px" decoding="async" alt="An asphalt driveway cleared down to the pavement in front of a brick house" width="900" height="1200" loading="lazy">
       </div>
     </div>
   </section>
@@ -260,7 +260,7 @@
 
   <section class="section tint" id="about">
     <div class="wrap about">
-      <img src="assets/nicolas.png" alt="Nicolas Buján, owner of Eagle Point Outdoor Services" width="240" height="240">
+      <img src="assets/nicolas-480.webp" loading="lazy" decoding="async" alt="Nicolas Buján, owner of Eagle Point Outdoor Services" width="240" height="240">
       <div>
         <h2 class="title left">About Eagle Point</h2>
         <p>Eagle Point Outdoor Services began as a college snow removal business. It aims to provide winter employment for college students and donates 5% of proceeds to the Catholic Charities Warming Center.</p>
@@ -311,7 +311,7 @@
 <dialog id="quote" aria-labelledby="quote-title">
   <form method="dialog" class="qclose"><button aria-label="Close" class="x">&times;</button></form>
   <form id="quote-form" class="qform">
-    <div class="qhead"><div><h2 id="quote-title">Never shovel your driveway again.</h2><p id="quote-sub">Tell us about your place and we will be in touch.</p></div><img src="assets/eagle-logo.png" alt="" width="84" height="110"></div>
+    <div class="qhead"><div><h2 id="quote-title">Never shovel your driveway again.</h2><p id="quote-sub">Tell us about your place and we will be in touch.</p></div><img src="assets/eagle-logo-168.webp" alt="" width="84" height="84" loading="lazy"></div>
     <input type="hidden" name="service" value="Winter snow removal">
     <p class="pill">Snow season: Nov 1 to Apr 30</p>
     <div class="row"><label>Full name<input name="name" autocomplete="name" required placeholder="Your name"></label>
