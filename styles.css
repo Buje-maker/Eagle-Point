@@ -1,3 +1,8 @@
+/* self hosted fonts (latin subset from Google Fonts, OFL) */
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/barlow-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/barlow-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/barlow-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:200 700;font-display:swap;src:url(assets/fonts/oswald-var.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
   --navy:#142A3B; --deep:#0F1F2B; --gold:#CBA135; --gold-dark:#8A6D1C; --ivory:#F7F4EC; --white:#fff;
   --ink:#1B2A36; --muted:#55646F; --rule:#D9D3C2; --soft:#EFEAD9;
@@ -316,7 +321,7 @@ fieldset.seg input:focus-visible+span{outline:3px solid var(--gold)}
 
 
 /* refresh 2026-10-29: snowy downtown hero, one CTA, quieter header button */
-.hero{background:linear-gradient(90deg,rgba(20,42,59,.92) 0%,rgba(20,42,59,.74) 48%,rgba(20,42,59,.32) 100%),url(assets/la-crosse-downtown.jpg) center 58%/cover no-repeat;color:var(--ivory);padding-block:104px 120px}
+.hero{background:linear-gradient(90deg,rgba(20,42,59,.92) 0%,rgba(20,42,59,.74) 48%,rgba(20,42,59,.32) 100%),url(assets/la-crosse-downtown-1600.webp) center 58%/cover no-repeat;color:var(--ivory);padding-block:104px 120px}
 .hero .eyebrow,.hero .tagline{color:#E3C777}
 .hero h1{color:var(--ivory)}
 .hero .lead{color:var(--ivory)}
@@ -325,7 +330,7 @@ fieldset.seg input:focus-visible+span{outline:3px solid var(--gold)}
 .hero .checks li::before{color:#E3C777}
 .hero-grid{grid-template-columns:1fr}
 @media (max-width:860px){
-  .hero{padding-block:72px 64px;background:linear-gradient(180deg,rgba(20,42,59,.9) 0%,rgba(20,42,59,.74) 60%,rgba(20,42,59,.5) 100%),url(assets/la-crosse-downtown.jpg) 55% center/cover no-repeat}
+  .hero{padding-block:72px 64px;background:linear-gradient(180deg,rgba(20,42,59,.9) 0%,rgba(20,42,59,.74) 60%,rgba(20,42,59,.5) 100%),url(assets/la-crosse-downtown-mobile.webp) 34% center/cover no-repeat}
   .hero .checks{display:none}
 }
 .foot{align-items:center}
