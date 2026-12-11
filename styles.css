@@ -446,3 +446,9 @@ footer a{color:var(--ivory)}
 .picks .choose{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:-4px 0 4px 46px;font-size:15px;color:var(--muted)}
 .picks .choose label{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--rule);border-radius:999px;padding:6px 14px;font-size:15px}
 .picks .choose input{margin:0;width:18px;height:18px}
+
+/* inquiry promotions block */
+.picks.promo{border:2px solid var(--gold);border-radius:14px;padding:14px 14px 10px;background:#FFFBF0;margin-top:6px}
+.picks.promo legend{padding:0 6px;color:var(--navy)}
+.picks.promo .fine{margin:0;font-size:13px}
+.picks.promo .fine b{display:inline;font-family:inherit;font-weight:600;text-transform:none;letter-spacing:0;font-size:inherit;color:var(--ink)}
