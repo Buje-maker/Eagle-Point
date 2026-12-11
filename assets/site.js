@@ -64,7 +64,7 @@
       v.set('usernote',userNote);
       var parts=[];
       f.querySelectorAll('[data-extra]').forEach(function(el){
-        if(el.type==='radio'&&!el.checked)return;
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
         var val=el.value;if(val)parts.push(el.getAttribute('data-extra')+': '+val);
         v.delete(el.name);
       });
