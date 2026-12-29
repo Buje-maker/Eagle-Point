@@ -34,7 +34,7 @@
   form.addEventListener('submit',function(e){
     e.preventDefault();var text=input.value.trim();if(!text||busy)return;
     busy=true;input.value='';add(text,true);var wait=add('Typing...');
-    var messages=history.concat({role:'user',content:text}).slice(-9);
+    var messages=history.concat({role:'user',content:text}).slice(-31);
     fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:messages})})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
       .then(function(d){wait.textContent=d.reply;history.push({role:'user',content:text},{role:'assistant',content:d.reply})})
