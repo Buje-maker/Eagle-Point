@@ -912,3 +912,7 @@ body.careers .top{position:sticky}
   .capply{padding:28px 18px 32px;gap:22px}
   .cbody .wrap{padding-inline:14px}
 }
+.lh-tag{color:#fff;font-size:18px;line-height:1.5;margin:10px 0 4px}
+.lh-eyebrow.pin{display:flex!important;align-items:center;gap:7px;border:0!important;padding-left:0!important}
+.lh-eyebrow.pin::before{display:none!important}
+.lh-eyebrow.pin svg{color:#E3C777;flex:none}
