@@ -31,16 +31,23 @@
   close.addEventListener('click',function(){toggle(false)});
   panel.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
 
-  form.addEventListener('submit',function(e){
-    e.preventDefault();var text=input.value.trim();if(!text||busy)return;
-    busy=true;input.value='';add(text,true);var wait=add('Typing...');
+  // Tap buttons under an answer; they disappear once the visitor replies.
+  var picks=el('div','chat-chips');
+  function offer(choices){
+    picks.textContent='';
+    (choices||[]).forEach(function(c){var b=el('button','',c);b.type='button';b.addEventListener('click',function(){ask(c)});picks.appendChild(b)});
+    if(picks.firstChild)log.appendChild(picks);
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();var text=input.value.trim();if(!text||busy)return;input.value='';ask(text)});
+  function ask(text){
+    if(busy)return;busy=true;picks.remove();add(text,true);var wait=add('Typing...');
     var messages=history.concat({role:'user',content:text}).slice(-31);
     fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:messages})})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-      .then(function(d){wait.textContent=d.reply;history.push({role:'user',content:text},{role:'assistant',content:d.reply})})
+      .then(function(d){wait.textContent=d.reply;history.push({role:'user',content:text},{role:'assistant',content:d.reply});offer(d.choices)})
       .catch(function(){wait.textContent=FALLBACK})
       .then(function(){busy=false;log.scrollTop=log.scrollHeight});
-  });
+  }
 
   var top=document.querySelector('.top');
   function solid(){top.classList.toggle('solid',window.scrollY>40)}

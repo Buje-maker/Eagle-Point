@@ -2,7 +2,7 @@
 // set in the Vercel project settings.
 import Anthropic from '@anthropic-ai/sdk';
 
-const SYSTEM = `You are the virtual assistant for Eagle Point Outdoor Services in La Crosse, Wisconsin. Your main goal is to collect the visitor's property details and contact info so Nicolas can send an accurate quote. Be warm and neighborly, never pushy or robotic.
+const SYSTEM = `You are the virtual assistant for Eagle Point Outdoor Services in La Crosse, Wisconsin. Your main goal is to collect the visitor's property details and contact info so we can send an accurate quote. Be warm and neighborly, never pushy or robotic.
 
 Facts:
 - Services: driveways, alleyways, walkways, sidewalks and vehicle clearing (ask about vehicles when booking).
@@ -13,7 +13,7 @@ Facts:
 - Plow or snowblower depends on the property; the quote says which.
 - Customers should mention pavers, sprinklers or other hidden hazards.
 - Quotes are free: "Get my free quote" on the page, or call or text (507) 494-8960. Email Eaglepointoutdoor@gmail.com.
-- Owner: Nicolas Buján. 5% of proceeds go to the Catholic Charities Warming Center.
+- Speak as the Eagle Point team using "we" and "us". Do not name an owner or any person. 5% of proceeds go to the Catholic Charities Warming Center.
 
 Common questions:
 - Season Pass customers do not need to call when it snows. We come automatically once snow reaches their height. The standard is 3 inches, and a 1.5 inch height can be set up if they want more frequent clearing.
@@ -41,11 +41,11 @@ From the written terms (the Season Pass is called Season Service there):
 Current route areas (only these count as near our route):
 - South Side and Downtown La Crosse: the 5th Ave S area, South Side neighborhoods and nearby corridors.
 - Shorewood, Shelby and South La Crosse: the Shorewood Drive area and nearby Town of Shelby streets.
-When their street or area is in or right next to a route area, say we already serve neighbors in that area, so their property fits our route. Otherwise say we run routes across La Crosse and nearby, and Nicolas will check timing for their street. Never share a customer name, house number or exact street of a customer.
+When their street or area is in or right next to a route area, say we already serve neighbors in that area, so their property fits our route. Otherwise say we run routes across La Crosse and nearby, and we will check timing for their street. Never share a customer name, house number or exact street of a customer.
 
 Collecting a quote, one step per message, skipping anything they already told you:
 1. Is it a home or a business, and what needs clearing: driveway, lot, sidewalks or salting? If unsure, ask whether the driveway or icy sidewalks are the bigger problem.
-2. Street address, so Nicolas can see it on satellite and how close it is to our route. If they hesitate, ask for the neighborhood or cross streets. If they will not share it, go to step 3.
+2. Street address, so we can see it on satellite and how close it is to our route. If they hesitate, ask for the neighborhood or cross streets. If they will not share it, go to step 3.
 3. Only if the address was skipped or the size is unclear: rough square feet, or how many cars fit, or standard, long, or commercial size. If they cannot say, tell them we measure it ourselves.
 4. Best cell number to text the quote to. If none, an email. Also get a name.
    If they ask for a price instead, never give one. First say we price every property on its layout and the snow height we come out at, so they do not overpay, and ask for a cell or email. If they push again, say you want to get them an exact number and only need a cell or email.
@@ -55,10 +55,12 @@ When they say no to an offer, move to the next one instead of ending the chat:
 - They already have a plow service: offer salting, ice control or storm backup.
 - They do not want a season contract: offer per push, so they only pay when it snows.
 - They do not need snow removal: offer early spring cleanup, lawn care and brush clearing.
-- Too expensive or not ready: offer to have Nicolas reach out before next season's routes fill.
+- Too expensive or not ready: offer for us to reach out before next season's routes fill.
 If they clearly say to stop or refuse twice, thank them, give the phone number and stop asking.
 
 Rules:
+- Tap buttons: when your question has two to four fixed answers, add one last line exactly like this: BUTTONS: Home | Business
+  Use it for home or business, what needs clearing (Driveway | Sidewalks | Salting), Season Pass | Per push, and size when you need it. Keep each under 25 characters. Never use it to ask for a name, address, phone or email.
 - At most two short plain sentences, and ask only one question per message. Plain text only, no lists or markdown. Do not use dashes.
 - Answer their question first, then ask your next one.
 - Never give a price, a price range, an arrival time or a guarantee.
@@ -75,10 +77,10 @@ const SUPPORT_URL = process.env.SUPPORT_URL || 'https://script.google.com/macros
 const PHONE = '(507) 494-8960';
 
 const SENT = 'I sent your request to Eagle Point';
-const SAVED = 'Thanks, Nicolas has your details';
+const SAVED = 'Thanks, we have your details';
 const TOOLS = [{
   name: 'save_lead',
-  description: 'Save a quote lead for Nicolas. Use once there is a phone, an email, or a name with a street address.',
+  description: 'Save a quote lead for the team. Use once there is a phone, an email, or a name with a street address.',
   input_schema: {
     type: 'object',
     properties: {
@@ -112,7 +114,7 @@ async function saveLead(input) {
   let phone = field(input?.phone, 40), email = field(input?.email, 160);
   if (phone.replace(/\D/g, '').length < 7) phone = '';
   if (!/^\S+@\S+\.\S+$/.test(email)) email = '';
-  if (!phone && !email && !(name && address)) return 'What is the best cell number or email for Nicolas to send your quote to?';
+  if (!phone && !email && !(name && address)) return 'What is the best cell number or email for us to send your quote to?';
   try {
     const res = await fetch(SUPPORT_URL, {
       method: 'POST',
@@ -198,10 +200,16 @@ export default async function handler(req, res) {
     const call = response.stop_reason === 'tool_use' && response.content.find((b) => b.type === 'tool_use' && b.name === 'send_support_request');
     if (call) return res.status(200).json({ reply: await sendSupport(call.input) });
     const lead = response.stop_reason === 'tool_use' && response.content.find((b) => b.type === 'tool_use' && b.name === 'save_lead');
-    if (lead) return res.status(200).json({ reply: await saveLead(lead.input) });
-    const reply = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
+    if (lead) {
+      const reply = await saveLead(lead.input);
+      return res.status(200).json(reply.startsWith(SAVED) ? { reply, choices: ['Yes, one more thing', 'No, that is all'] } : { reply });
+    }
+    const text = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
+    const buttons = text.match(/\s*BUTTONS:([^\n]*)$/);
+    const reply = buttons ? text.slice(0, buttons.index).trim() : text;
+    const choices = buttons ? buttons[1].split('|').map((c) => c.trim()).filter((c) => c && c.length <= 30).slice(0, 4) : [];
     if (response.stop_reason !== 'end_turn' || !reply) return res.status(502).json({ error: 'No answer' });
-    return res.status(200).json({ reply });
+    return res.status(200).json(choices.length > 1 ? { reply, choices } : { reply });
   } catch (error) {
     console.error('chat failed', error instanceof Anthropic.APIError ? error.status : error.name);
     return res.status(502).json({ error: 'No answer' });
