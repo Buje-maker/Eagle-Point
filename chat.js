@@ -9,7 +9,7 @@
   var history=[],busy=false;
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n}
 
-  var fab=el('button','chat-fab','Customer Service');fab.type='button';fab.setAttribute('aria-expanded','false');
+  var fab=el('button','chat-fab');fab.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/></svg><span>Chat Now</span>';fab.type='button';fab.setAttribute('aria-expanded','false');
   var panel=el('div','chat-panel');panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Eagle Point customer service');
   var head=el('div','chat-head'),title=el('div');title.appendChild(el('b','','Customer Service'));title.appendChild(el('small','chat-live','Online'));
   var close=el('button','','×');close.type='button';close.setAttribute('aria-label','Close chat');var pic=el('img','chat-pic');pic.src='assets/eagle-logo-96.webp';pic.alt='';head.appendChild(pic);head.appendChild(title);head.appendChild(close);

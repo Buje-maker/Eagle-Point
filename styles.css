@@ -893,3 +893,22 @@ body.careers .top{position:sticky}
 .chat-form input{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.32)!important;border-radius:16px!important;color:#fff}
 .chat-form input::placeholder{color:rgba(255,255,255,.55)}
 .chat-form button{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:14px!important;color:#fff!important;width:48px;padding:0!important;display:grid;place-items:center;flex:none}
+/* easier to spot Customer Service tab */
+.chat-fab{background:rgba(20,42,59,.9)!important;border:2px solid #E3C777!important;font-size:15px!important;padding:12px 20px!important;display:flex!important;align-items:center;gap:8px;box-shadow:0 10px 28px rgba(20,42,59,.4)!important}
+.chat-fab svg{flex:none;color:#E3C777}
+/* Chat Now tab on white, gold border */
+.chat-fab{background:#fff!important;color:#142A3B!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+.chat-fab svg{color:#142A3B}
+/* phone forms: full screen with room to breathe */
+@media (max-width:600px){
+  dialog#quote{width:100vw!important;max-width:100vw!important;height:100dvh;max-height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important}
+  dialog#quote .qform{padding:28px 22px 48px!important;gap:22px!important;min-height:100%;align-content:start}
+  dialog#quote .qform h2{font-size:28px;line-height:1.15;padding-right:52px;margin-bottom:8px}
+  dialog#quote .qform .row{display:grid;grid-template-columns:1fr!important;gap:22px}
+  dialog#quote .visit-only:not([hidden]){display:grid;gap:22px}
+  .qform label{gap:9px}
+  .qform .picks{grid-template-columns:1fr 1fr;gap:12px}
+  .qform textarea{min-height:110px}
+  .capply{padding:28px 18px 32px;gap:22px}
+  .cbody .wrap{padding-inline:14px}
+}
