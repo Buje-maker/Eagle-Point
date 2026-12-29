@@ -1,0 +1,3 @@
+# Local only files, not part of the website
+index.ts
+.env.local
