@@ -872,3 +872,24 @@ body.careers .top{position:sticky}
 .capply h2{font-family:var(--display);text-transform:uppercase;text-align:center;font-size:28px}
 .capply .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:560px){.capply .row{grid-template-columns:1fr}}
+/* squarer chat buttons */
+.chat-chips button,.chat-fab{border-radius:4px!important}
+.chat-head .chat-live{display:flex;align-items:center;gap:7px;margin:3px 0 0;padding:0;font:500 13px var(--body);color:#fff;text-decoration:underline;text-underline-offset:3px}
+.chat-live::before{content:"";width:9px;height:9px;border-radius:50%;background:#2ECC71;flex:none}
+/* see through bubble tab for Customer Service, matching the top bar */
+.chat-fab{border-radius:999px!important;background:rgba(20,42,59,.55)!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(20,42,59,.25)!important}
+/* glass chat box */
+.chat-panel{background:rgba(48,66,88,.74)!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:22px!important;overflow:hidden;backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 20px 50px rgba(10,22,34,.35)!important;color:#fff}
+.chat-head{background:transparent!important;justify-content:flex-start!important;gap:14px;padding:18px 18px 8px!important}
+.chat-head>div{flex:1;min-width:0}
+.chat-head b{font-size:19px}
+.chat-head .chat-live{display:flex;align-items:center;gap:7px;margin-top:3px;font-size:13px;color:rgba(255,255,255,.75);text-decoration:none}
+.chat-pic{width:52px;height:52px;border-radius:50%;padding:6px;object-fit:contain;background:#142A3B;border:2px solid #E3C777;box-shadow:0 0 14px rgba(227,199,119,.55);flex:none}
+.chat-msg{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.16);border-radius:16px!important;color:#fff}
+.chat-msg a{color:#fff}
+.chat-msg.me{background:rgba(20,42,59,.85)!important}
+.chat-chips button{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:999px!important;color:#fff!important}
+.chat-form{border-top:0!important;padding:10px 14px 16px!important;gap:10px!important}
+.chat-form input{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.32)!important;border-radius:16px!important;color:#fff}
+.chat-form input::placeholder{color:rgba(255,255,255,.55)}
+.chat-form button{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:14px!important;color:#fff!important;width:48px;padding:0!important;display:grid;place-items:center;flex:none}
